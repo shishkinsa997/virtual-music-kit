@@ -1,0 +1,16 @@
+$color-primary: #fff;
+$color-black: #000;
+$color-white: #fff;
+$color-secondary: #fff;
+
+$mobile: 380px;
+$tablet: 768px;
+$laptop: 1024px;
+$desktop: 1440px;
+
+$breakpoints: (
+  mobile: 380px,
+  tablet: 768px,
+  laptop: 1024px,
+  desktop: 1440px,
+);
