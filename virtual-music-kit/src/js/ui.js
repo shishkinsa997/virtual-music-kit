@@ -1,0 +1,64 @@
+import { el } from "./utility.js";
+import { SOUNDS, state } from "./constants.js";
+
+export function buildUI(root) {
+  // container
+  const app = el("div", { id: "app" });
+
+  //header
+  const header = el("header", { className: "app__header" });
+  const headerTitle = el("h1", {
+    className: "header__title",
+    text: "Virtual Music Kit",
+  });
+  const headerSubtutle = el("p", {
+    className: "header__subtitle",
+    text: "Play sounds by clicking pads or pressing keys. Edit keys with the pencil.",
+  });
+
+  header.appendChild(headerTitle);
+  header.appendChild(headerSubtutle);
+  app.appendChild(header);
+
+  // main
+  const main = el("main", { className: "app__main" });
+  const instrument = el("div", { className: "instrument" });
+
+  SOUNDS.forEach((s, idx) => {
+    const pad = el("button", {
+      className: "pad",
+      attrs: { "data-index": String(idx), type: "button" },
+    });
+    pad.setAttribute("aria-label", `${s.name} key ${s.key}`);
+
+    const label = el("div", { className: "pad__label" });
+    const padNote = el("div", { className: "pad__note", text: s.name });
+    const keySpan = el("div", { className: "pad__key", text: s.key });
+
+    label.appendChild(padNote);
+    label.appendChild(keySpan);
+    pad.appendChild(label);
+
+    // edit
+    const editBtn = el("button", {
+      className: "pad__edit",
+      attrs: { type: "button", "aria-label": `edit ${s.name}` },
+    });
+    const editImg = el("img", {
+      className: "pad__edit-icon",
+      attrs: { src: "./src/assets/img/edit.svg", alt: "edit" },
+    })
+    editBtn.appendChild(editImg);
+    pad.appendChild(editBtn);
+
+    instrument.appendChild(pad);
+
+    state.pads[idx] = pad;
+    state.keyLabels[idx] = keySpan;
+  });
+
+  main.appendChild(instrument);
+
+  app.appendChild(main);
+  root.appendChild(app);
+}
