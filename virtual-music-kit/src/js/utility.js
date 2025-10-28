@@ -1,4 +1,4 @@
-export function el(tag, options = {}) {
+function el(tag, options = {}) {
   const e = document.createElement(tag);
   if (options.className) e.className = options.className;
   if (options.id) e.id = options.id;
@@ -9,3 +9,11 @@ export function el(tag, options = {}) {
   }
   return e;
 }
+
+const editIconUrl = new URL(
+  "../assets/img/edit.svg",
+  import.meta.url
+).toString();
+
+
+export { el, editIconUrl };

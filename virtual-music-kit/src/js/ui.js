@@ -1,4 +1,4 @@
-import { el } from "./utility.js";
+import { el, editIconUrl } from "./utility.js";
 import { SOUNDS, state } from "./constants.js";
 
 export function buildUI(root) {
@@ -46,8 +46,8 @@ export function buildUI(root) {
     });
     const editImg = el("img", {
       className: "pad__edit-icon",
-      attrs: { src: "./src/assets/img/edit.svg", alt: "edit" },
-    })
+      attrs: { src: editIconUrl, alt: "edit" },
+    });
     editBtn.appendChild(editImg);
     pad.appendChild(editBtn);
 
