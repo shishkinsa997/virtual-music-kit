@@ -19,5 +19,8 @@ export function initAudio() {
 export function playSound(index) {
   const audio = state.audioElements[index];
   if (!audio) return;
+  try {
+    audio.currentTime = 0;
+  } catch (e) {}
   void audio.play();
 }
