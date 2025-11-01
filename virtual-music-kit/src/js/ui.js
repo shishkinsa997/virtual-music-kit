@@ -1,5 +1,6 @@
 import { el, editIconUrl } from "./utility.js";
 import { SOUNDS, state } from "./constants.js";
+import { setupEditButton } from "./keyEditor.js";
 
 export function buildUI(root) {
   // container
@@ -55,6 +56,8 @@ export function buildUI(root) {
 
     state.pads[idx] = pad;
     state.keyLabels[idx] = keySpan;
+
+    setupEditButton(editBtn, idx);
   });
 
   main.appendChild(instrument);

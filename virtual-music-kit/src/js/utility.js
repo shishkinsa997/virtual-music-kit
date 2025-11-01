@@ -17,7 +17,7 @@ const editIconUrl = new URL(
 
 function letterToCode(letter) {
   const upper = String(letter || "").toUpperCase();
-  return /^[A-ZА-Я]$/.test(upper) ? `Key${upper}` : "";
+  return /^[A-Z]$/.test(upper) ? `Key${upper}` : "";
 }
 
 

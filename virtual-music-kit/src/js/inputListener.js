@@ -31,6 +31,7 @@ export function inputListener() {
   // mouse
   state.pads.forEach((pad, index) => {
     pad.addEventListener("mousedown", (e) => {
+      if (e.target.closest(".pad__edit")) return;
       if (state.isLocked) return;
       if (activeIndex !== null) return;
       activeIndex = index;
