@@ -15,8 +15,8 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: 'build',
       emptyOutDir: true,
-      minify: isDev ? false : 'esbuild',
       sourcemap: isDev,
+      minify: false,
       rollupOptions: {
         output: {
           assetFileNames: 'assets/[name].[hash][extname]',
