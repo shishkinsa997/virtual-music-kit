@@ -85,7 +85,7 @@ export function buildUI(root) {
   });
 
   const sequenceBtn = el("button", {
-    className: "play-button",
+    className: "sequence-btn",
     attrs: { type: "button" },
     text: "Play",
   });
