@@ -8,14 +8,20 @@ const SOUNDS = [
   { id: "b4", name: "B4", key: "J", file: "B4.wav" },
 ];
 
+const DELAY = 500;
+
 const state = {
   pads: [],
   keyLabels: [],
   editInputs: [],
   audioElements: [],
+  isLocked: false,
+  sequenceInput: null,
+  playButton: null,
 };
 
 export {
   SOUNDS,
+  DELAY,
   state,
 };

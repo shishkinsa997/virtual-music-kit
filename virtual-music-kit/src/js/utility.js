@@ -23,9 +23,9 @@ function letterToCode(letter) {
 }
 
 function findIndexByCode(code) {
+  console.log(code);
   for (let i = 0; i < SOUNDS.length; i++) {
     if (letterToCode(SOUNDS[i].key) === code) {
-      console.log(i);
       return i;
     }
   }

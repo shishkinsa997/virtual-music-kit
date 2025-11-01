@@ -1,0 +1,49 @@
+import { SOUNDS, DELAY, state } from "./constants.js";
+import { playSound } from "./audio.js";
+import { findIndexByCode } from "./utility.js";
+
+async function playSequence(sequence) {
+  if (state.isLocked) return;
+
+  state.isLocked = true;
+  if (state.sequenceInput) state.sequenceInput.disabled = true;
+  if (state.playButton) state.playButton.disabled = true;
+
+  const keys = sequence.toUpperCase().split("");
+
+  for (let key of keys) {
+    key = `Key${key}`;
+    const index = findIndexByCode(key);
+    if (index == null) continue;
+
+    const pad = state.pads[index];
+    if (pad) pad.classList.add("pad_active");
+
+    playSound(index);
+    await new Promise((resolve) => setTimeout(resolve, DELAY));
+
+    pad.classList.remove("pad_active");
+  }
+
+  state.isLocked = false;
+  if (state.sequenceInput) state.sequenceInput.disabled = false;
+  if (state.playButton) state.playButton.disabled = false;
+}
+
+function validateSequence(input) {
+  const validKeys = SOUNDS.map((s) => s.key);
+  let filtered = "";
+  input.value = input.value.toUpperCase();
+
+  for (const char of input.value) {
+    if (validKeys.includes(char) && filtered.length < 14) {
+      filtered += char;
+    }
+  }
+
+  if (filtered !== input.value) {
+    input.value = filtered;
+  }
+}
+
+export { playSequence, validateSequence };

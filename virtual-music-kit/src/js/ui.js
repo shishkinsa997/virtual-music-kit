@@ -1,6 +1,7 @@
 import { el, editIconUrl } from "./utility.js";
 import { SOUNDS, state } from "./constants.js";
 import { setupEditButton } from "./keyEditor.js";
+import { playSequence, validateSequence } from "./sequencePlayer.js";
 
 export function buildUI(root) {
   // container
@@ -87,6 +88,20 @@ export function buildUI(root) {
     className: "play-button",
     attrs: { type: "button" },
     text: "Play",
+  });
+
+  state.sequenceInput = sequenceInput;
+  state.sequenceBtn = sequenceBtn;
+
+  sequenceInput.addEventListener("input", () => {
+    validateSequence(sequenceInput);
+  });
+
+  sequenceBtn.addEventListener("click", () => {
+    const sequence = sequenceInput.value.trim();
+    if (sequence) {
+      playSequence(sequence);
+    }
   });
 
   sequenceControls.appendChild(sequenceLabel);
