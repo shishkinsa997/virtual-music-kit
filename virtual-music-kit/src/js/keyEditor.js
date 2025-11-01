@@ -58,7 +58,8 @@ function showEditInput(index) {
 
 
   editInput.addEventListener("input", (e) => {
-    const value = e.target.value.toUpperCase();
+    e.target.value = e.target.value.toUpperCase();
+    const value = e.target.value;
     if (value === "") {
       e.target.value = "";
       return;
