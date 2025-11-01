@@ -15,5 +15,10 @@ const editIconUrl = new URL(
   import.meta.url
 ).toString();
 
+function letterToCode(letter) {
+  const upper = String(letter || "").toUpperCase();
+  return /^[A-ZА-Я]$/.test(upper) ? `Key${upper}` : "";
+}
 
-export { el, editIconUrl };
+
+export { el, editIconUrl, letterToCode };
