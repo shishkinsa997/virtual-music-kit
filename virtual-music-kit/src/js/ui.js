@@ -64,6 +64,37 @@ export function buildUI(root) {
 
   main.appendChild(instrument);
 
+  // sequence
+  const sequenceControls = el("div", { className: "sequence" });
+
+  const sequenceLabel = el("label", {
+    className: "sequence-label",
+    attrs: { for: "sequence-input" },
+    text: "Enter sequence of keys:",
+  });
+
+  const sequenceInput = el("input", {
+    className: "sequence-input",
+    id: "sequence-input",
+    attrs: {
+      type: "text",
+      placeholder: "Example: ASDFG",
+      maxLength: "14",
+    },
+  });
+
+  const sequenceBtn = el("button", {
+    className: "play-button",
+    attrs: { type: "button" },
+    text: "Play",
+  });
+
+  sequenceControls.appendChild(sequenceLabel);
+  sequenceControls.appendChild(sequenceInput);
+  sequenceControls.appendChild(sequenceBtn);
+
+  main.appendChild(sequenceControls);
+
   app.appendChild(main);
   root.appendChild(app);
 }
