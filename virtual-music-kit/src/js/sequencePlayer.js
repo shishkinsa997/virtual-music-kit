@@ -7,7 +7,7 @@ async function playSequence(sequence) {
 
   state.isLocked = true;
   if (state.sequenceInput) state.sequenceInput.disabled = true;
-  if (state.playButton) state.playButton.disabled = true;
+  if (state.sequenceBtn) state.sequenceBtn.disabled = true;
 
   const keys = sequence.toUpperCase().split("");
 
@@ -27,7 +27,7 @@ async function playSequence(sequence) {
 
   state.isLocked = false;
   if (state.sequenceInput) state.sequenceInput.disabled = false;
-  if (state.playButton) state.playButton.disabled = false;
+  if (state.sequenceBtn) state.sequenceBtn.disabled = false;
 }
 
 function validateSequence(input) {
