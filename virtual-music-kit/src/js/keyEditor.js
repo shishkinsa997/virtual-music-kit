@@ -40,6 +40,7 @@ function showEditInput(index) {
 
   currentEditIndex = index;
   const currentKey = SOUNDS[index].key;
+  const padKey = document.querySelector(`[data-index="${index}"] .pad__key`);
 
   editInputContainer = el("div", { className: "edit-input-container" });
 
@@ -51,6 +52,10 @@ function showEditInput(index) {
       value: currentKey,
     },
   });
+
+  editInputContainer.appendChild(editInput);
+  padKey.appendChild(editInputContainer);
+
 
   editInput.addEventListener("input", (e) => {
     const value = e.target.value.toUpperCase();
@@ -86,9 +91,6 @@ function showEditInput(index) {
     }
   });
 
-  editInputContainer.appendChild(editInput);
-  document.body.appendChild(editInputContainer);
-
   setTimeout(() => {
     editInput.focus();
     editInput.select();
@@ -104,4 +106,4 @@ function setupEditButton(editBtn, index) {
   });
 }
 
-export { setupEditButton, hideEdit };
+export { setupEditButton };

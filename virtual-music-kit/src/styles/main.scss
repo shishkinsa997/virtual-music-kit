@@ -89,7 +89,7 @@ button {
       border-radius: 1rem;
       background: linear-gradient(180deg,  v.$color-primary,  v.$color-light);
       color: v.$color-black;
-      transition: all 200ms ease;
+      transition: all 0.2s ease;
       outline: none;
       user-select: none;
       border: 1px solid v.$color-white;
@@ -106,32 +106,66 @@ button {
         margin: 0.5rem;
 
         .pad__key {
+          position: relative;
           background: v.$color-secondary;
           padding: 0.3rem 0.5rem;
           border-radius: 8px;
           font-weight: 700;
           width: 1.8rem;
           aspect-ratio: 1 / 1;
-          opacity: 0.5;
+
+          .pad__key-span {
+            text-align: center;
+          }
+
+          .edit-input-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+
+            .edit-input {
+              @include outfit;
+              width: 100%;
+              height: 100%;
+              border-radius: 8px;
+              outline: none;
+              background: v.$color-secondary;
+              color: v.$color-light;
+              font-size: 1rem;
+              text-align: center;
+              color: black;
+            }
+          }
         }
       }
 
       .pad__edit {
         align-self: flex-start;
+        background:  v.$color-light;
+        border-radius: 0.3rem;
+        padding: 0.1rem;
+        width: 1.1rem;
+        height: 1.1rem;
+        transition: all 0.2s ease;
+
 
         .pad__edit-icon {
-          background:  v.$color-light;
-          border-radius: 0.3rem;
-          padding: 0.1rem;
-          width: 1.3rem;
-          aspect-ratio: 1 / 1;
+          object-fit: contain;
+          width: 100%;
+          opacity: 0.6;
         }
+
+        &:hover {
+          background: v.$color-dark;
+          opacity: 0.7;
+        }
+
       }
     }
     .pad_active {
-      // transform: translateY(0);
       background: linear-gradient(180deg,  v.$color-dark,  v.$color-black);
-      // box-shadow: 0 12px 30px  v.$color-dark !important;
       border-color: v.$color-dark !important;
       animation: active 200ms ease-in-out;
     }

@@ -34,10 +34,12 @@ export function buildUI(root) {
 
     const label = el("div", { className: "pad__label" });
     const padNote = el("div", { className: "pad__note", text: s.name });
-    const keySpan = el("div", { className: "pad__key", text: s.key });
+    const padKey = el("div", { className: "pad__key" });
+    const keySpan = el("span", { className: "pad__key-span", text: s.key });
 
     label.appendChild(padNote);
-    label.appendChild(keySpan);
+    label.appendChild(padKey);
+    padKey.appendChild(keySpan);
     pad.appendChild(label);
 
     // edit
