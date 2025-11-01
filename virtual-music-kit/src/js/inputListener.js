@@ -1,6 +1,6 @@
 import { playSound } from "./audio";
-import { letterToCode } from "./utility";
-import { SOUNDS, state } from "./constants";
+import { findIndexByCode } from "./utility";
+import { state } from "./constants";
 
 export function inputListener() {
   let activeIndex = null;
@@ -17,15 +17,6 @@ export function inputListener() {
     const pad = state.pads[index];
     if (!pad) return;
     pad.classList.remove("pad_active");
-  }
-
-  function findIndexByCode(code) {
-    for (let i = 0; i < SOUNDS.length; i++) {
-      if (letterToCode(SOUNDS[i].key) === code) {
-        return i;
-      }
-    }
-    return null;
   }
 
   // mouse

@@ -1,3 +1,5 @@
+import { SOUNDS } from "./constants.js";
+
 function el(tag, options = {}) {
   const e = document.createElement(tag);
   if (options.className) e.className = options.className;
@@ -20,5 +22,14 @@ function letterToCode(letter) {
   return /^[A-Z]$/.test(upper) ? `Key${upper}` : "";
 }
 
+function findIndexByCode(code) {
+  for (let i = 0; i < SOUNDS.length; i++) {
+    if (letterToCode(SOUNDS[i].key) === code) {
+      console.log(i);
+      return i;
+    }
+  }
+  return null;
+}
 
-export { el, editIconUrl, letterToCode };
+export { el, editIconUrl, letterToCode, findIndexByCode };
