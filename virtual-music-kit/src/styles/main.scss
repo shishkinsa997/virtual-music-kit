@@ -95,15 +95,8 @@ button {
       border: 1px solid v.$color-white;
 
       &:hover {
-        transform: translateY(-5px);
+        // transform: translateY(-5px);
         box-shadow: 0 6px 10px v.$color-light;
-
-      &:active {
-        transform: translateY(0);
-        background: linear-gradient(180deg,  v.$color-dark,  v.$color-black);
-        box-shadow: 0 12px 30px  v.$color-dark;
-        border-color: v.$color-dark;
-      }
       }
 
       .pad__label {
@@ -135,6 +128,13 @@ button {
         }
       }
     }
+    .pad_active {
+      // transform: translateY(0);
+      background: linear-gradient(180deg,  v.$color-dark,  v.$color-black);
+      // box-shadow: 0 12px 30px  v.$color-dark !important;
+      border-color: v.$color-dark !important;
+      animation: active 200ms ease-in-out;
+    }
   }
 }
 
@@ -144,4 +144,12 @@ button {
   50% { transform: translateX(6px) }
   75% { transform: translateX(-4px) }
   100% { transform: translateX(0) }
+}
+
+@keyframes active {
+  0% { transform: translateY(0); box-shadow: 0 0px 1px v.$color-light; }
+  25% { transform: translateY(-2.5px); box-shadow: 0 6px 10px v.$color-light; }
+  50% { transform: translateY(-5px); box-shadow: 0 6px 10px v.$color-light; }
+  75% { transform: translateY(-2.5px); box-shadow: 0 12px 30px  v.$color-dark; }
+  100% { transform: translateY(0); box-shadow: 0 12px 30px  v.$color-dark; }
 }
