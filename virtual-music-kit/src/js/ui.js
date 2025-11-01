@@ -2,6 +2,7 @@ import { el, editIconUrl } from "./utility.js";
 import { SOUNDS, state } from "./constants.js";
 import { setupEditButton } from "./keyEditor.js";
 import { playSequence, validateSequence } from "./sequencePlayer.js";
+import { inputListener } from "./inputListener.js";
 
 export function buildUI(root) {
   // container
@@ -25,6 +26,12 @@ export function buildUI(root) {
   // main
   const main = el("main", { className: "app__main" });
   const instrument = el("div", { className: "instrument" });
+  const padSection1 = el("div", { className: "pad__section 1fr"});
+  const padSection2 = el("div", { className: "pad__section 2fr"});
+  const padSection3 = el("div", { className: "pad__section 3fr"});
+    instrument.appendChild(padSection1);
+    instrument.appendChild(padSection2);
+    instrument.appendChild(padSection3);
 
   SOUNDS.forEach((s, idx) => {
     const pad = el("button", {
@@ -38,10 +45,33 @@ export function buildUI(root) {
     const padKey = el("div", { className: "pad__key" });
     const keySpan = el("span", { className: "pad__key-span", text: s.key });
 
+    if (pad.getAttribute('data-index') === 1) {
+      pad.classList.add("pad_last");
+    }
+
+    if (pad.getAttribute('data-index') >= 0 && pad.getAttribute('data-index') < 7) {
+      padSection1.appendChild(pad);
+    }
+    if (pad.getAttribute('data-index') >= 7 && pad.getAttribute('data-index') < 14) {
+      padSection2.appendChild(pad);
+    }
+    if (pad.getAttribute('data-index') >= 14 && pad.getAttribute('data-index') < 21) {
+      padSection3.appendChild(pad);
+    }
+    if (pad.getAttribute('data-index') >= 21) {
+      padSection3.appendChild(pad);
+    }
+
+    if ((idx + 1) % 7 === 0) {
+      pad.classList.add("pad_last");
+    }
+
     label.appendChild(padNote);
     label.appendChild(padKey);
     padKey.appendChild(keySpan);
     pad.appendChild(label);
+
+
 
     // edit
     const editBtn = el("button", {
@@ -55,8 +85,6 @@ export function buildUI(root) {
     editBtn.appendChild(editImg);
     pad.appendChild(editBtn);
 
-    instrument.appendChild(pad);
-
     state.pads[idx] = pad;
     state.keyLabels[idx] = keySpan;
 
@@ -67,7 +95,7 @@ export function buildUI(root) {
 
   // sequence
   const sequenceControls = el("div", { className: "sequence" });
-
+  const maxLength = SOUNDS.length * 2;
   const sequenceLabel = el("label", {
     className: "sequence-label",
     attrs: { for: "sequence-input" },
@@ -80,7 +108,7 @@ export function buildUI(root) {
     attrs: {
       type: "text",
       placeholder: "Example: ASDFG",
-      maxLength: "14",
+      maxLength: maxLength,
     },
   });
 
@@ -112,4 +140,5 @@ export function buildUI(root) {
 
   app.appendChild(main);
   root.appendChild(app);
+  inputListener(0);
 }

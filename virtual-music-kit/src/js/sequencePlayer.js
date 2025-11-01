@@ -32,11 +32,12 @@ async function playSequence(sequence) {
 
 function validateSequence(input) {
   const validKeys = SOUNDS.map((s) => s.key);
+  const maxLength = SOUNDS.length * 2;
   let filtered = "";
   input.value = input.value.toUpperCase();
 
   for (const char of input.value) {
-    if (validKeys.includes(char) && filtered.length < 14) {
+    if (validKeys.includes(char) && filtered.length < maxLength) {
       filtered += char;
     }
   }

@@ -19,7 +19,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 body {
@@ -83,6 +83,12 @@ input {
     border-radius: 1rem;
     gap: 1rem;
     background-color: v.$color-dark;
+
+    .pad__section {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
 
     .pad {
       @include flex-between;
@@ -169,10 +175,16 @@ input {
 
       }
     }
+
     .pad_active {
       background: linear-gradient(180deg,  v.$color-dark,  v.$color-black);
       border-color: v.$color-dark !important;
       animation: active 200ms ease-in-out;
+    }
+
+    .pad_last {
+      grid-column: 2 / -1;
+      width: 11rem;
     }
   }
 
