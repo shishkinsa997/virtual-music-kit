@@ -137,7 +137,6 @@ export function buildUI(root) {
   main.appendChild(sequenceControls);
 
   // samples
-
   const samples = el("div", { className: "samples" });
   const samplesLabel = el("label", { className: "samples-label", text: "Samples:" });
   const sample1 = el("button", { className: "sample", text: "Mario", attrs : { value: "H//H/YH/J///D" } });
@@ -168,6 +167,16 @@ export function buildUI(root) {
   main.appendChild(samples);
 
   app.appendChild(main);
+
+  //footer
+  const footer = el("div", { className: "footer" });
+  const footerYear = el("span", { className: "footer__year", text: "@2025" });
+  const footerGithub = el("a", { className: "footer__github", attrs: { href: "https://github.com/shishkinsa997", target: "_blank" }, text: "GitHub" });
+  const footerRSS = el("a", { className: "footer__rss", attrs: { href: "https://rs.school/", target: "_blank" }, text: "RS School" });
+  footer.appendChild(footerYear);
+  footer.appendChild(footerGithub);
+  footer.appendChild(footerRSS);
+  app.appendChild(footer);
   root.appendChild(app);
   inputListener(0);
 }

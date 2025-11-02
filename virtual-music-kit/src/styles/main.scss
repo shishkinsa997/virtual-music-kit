@@ -207,6 +207,20 @@ input {
   }
 }
 
+.footer {
+  @include flex-center;
+  gap: 2rem;
+  margin-top: 2rem;
+
+  .footer__github, .footer__rss {
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: v.$color-secondary;
+    }
+  }
+}
+
 @keyframes shake {
   0% { transform: translateX(0) }
   25% { transform: translateX(-0.3rem) }
