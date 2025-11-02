@@ -36,6 +36,7 @@ export function buildUI(root) {
   SOUNDS.forEach((s, idx) => {
     const pad = el("button", {
       className: "pad",
+      id: `pad-${idx}`,
       attrs: { "data-index": String(idx), type: "button" },
     });
     pad.setAttribute("aria-label", `${s.name} key ${s.key}`);

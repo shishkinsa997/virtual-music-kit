@@ -19,7 +19,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 body {
@@ -76,13 +76,8 @@ input {
   gap: 1rem;
 
   .instrument {
-    @include flex-center;
-    flex-wrap: wrap;
+    @include frame;
     margin-top: 2rem;
-    padding: 1rem;
-    border-radius: 1rem;
-    gap: 1rem;
-    background-color: v.$color-dark;
 
     .pad__section {
       display: grid;
@@ -93,8 +88,8 @@ input {
     .pad {
       @include flex-between;
       position: relative;
-      width: 5rem;
-      height: 4rem;
+      width: 4.8rem;
+      height: 3.8rem;
       padding: 0.5rem;
       border-radius: 1rem;
       background: linear-gradient(180deg,  v.$color-primary,  v.$color-light);
@@ -105,8 +100,7 @@ input {
       border: 1px solid v.$color-white;
 
       &:hover {
-        // transform: translateY(-5px);
-        box-shadow: 0 6px 10px v.$color-light;
+        box-shadow: 0 0.3rem 0.5rem v.$color-light;
       }
 
       .pad__label {
@@ -119,7 +113,7 @@ input {
           position: relative;
           background: v.$color-secondary;
           padding: 0.3rem 0.5rem;
-          border-radius: 8px;
+          border-radius: 0.4rem;
           font-weight: 700;
           width: 1.8rem;
           aspect-ratio: 1 / 1;
@@ -139,7 +133,7 @@ input {
               @include outfit;
               width: 100%;
               height: 100%;
-              border-radius: 8px;
+              border-radius: 0.4rem;
               outline: none;
               background: v.$color-secondary;
               color: v.$color-light;
@@ -183,50 +177,48 @@ input {
     }
 
     .pad_last {
-      grid-column: 2 / -1;
+      grid-column: 1 / -2;
       width: 11rem;
     }
   }
 
   .sequence {
-    @include flex-center;
-    flex-wrap: wrap;
-    padding: 1rem;
-    border-radius: 0.8rem;
-    gap: 1rem;
-    background-color: v.$color-dark;
+    @include frame;
 
     .sequence-input, .sequence-btn {
-      align-self: flex-start;
-      background:  v.$color-light;
-      color: v.$color-black;
-      border-radius: 0.3rem;
-      height: 1.2rem;
-      padding: 0.3rem 0.4rem;
-      transition: all 0.2s ease;
+      @include button;
     }
 
     .sequence-btn:hover {
       background: v.$color-secondary;
+    }
+  }
 
-      opacity: 0.7;
+  .samples {
+    @include frame;
 
+    .sample {
+      @include button;
+
+      &:hover {
+        background: v.$color-secondary;
+      }
     }
   }
 }
 
 @keyframes shake {
   0% { transform: translateX(0) }
-  25% { transform: translateX(-6px) }
-  50% { transform: translateX(6px) }
-  75% { transform: translateX(-4px) }
+  25% { transform: translateX(-0.3rem) }
+  50% { transform: translateX(0.3rem) }
+  75% { transform: translateX(-0.2rem) }
   100% { transform: translateX(0) }
 }
 
 @keyframes active {
   0% { transform: translateY(0); box-shadow: 0 0px 1px v.$color-light; }
-  25% { transform: translateY(-2.5px); box-shadow: 0 6px 10px v.$color-light; }
-  50% { transform: translateY(-5px); box-shadow: 0 6px 10px v.$color-light; }
-  75% { transform: translateY(-2.5px); box-shadow: 0 12px 30px  v.$color-dark; }
-  100% { transform: translateY(0); box-shadow: 0 12px 30px  v.$color-dark; }
+  25% { transform: translateY(-0.13rem); box-shadow: 0 0.3rem 0.5rem v.$color-light; }
+  50% { transform: translateY(-0.25rem); box-shadow: 0 0.3rem 0.5rem v.$color-light; }
+  75% { transform: translateY(-0.13rem); box-shadow: 0 0.6rem 1.5rem  v.$color-dark; }
+  100% { transform: translateY(0); box-shadow: 0 0.6rem 1.5rem  v.$color-dark; }
 }

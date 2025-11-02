@@ -5,14 +5,24 @@ $color-black: #222;
 $color-white: #fff;
 $color-secondary: #fd9282;
 
-$mobile: 380px;
-$tablet: 768px;
-$laptop: 1024px;
+$mobile_s: 380px;
+$mobile_m: 560px;
+$mobile_l: 670px;
+$tablet_s: 768px;
+$tablet_m: 820px;
+$tablet_l: 880px;
+$laptop_s: 1000px;
+$laptop_m: 1120px;
+$laptop_l: 1280px;
 $desktop: 1440px;
 
 $breakpoints: (
-  mobile: 380px,
-  tablet: 768px,
+  mobile_s: 380px,
+  mobile_m: 480px,
+  mobile_l: 380px,
+  tablet_s: 768px,
+  tablet_m: 768px,
+  tablet_l: 900px,
   laptop: 1024px,
   widelaptop: 1280px,
   desktop: 1440px,
