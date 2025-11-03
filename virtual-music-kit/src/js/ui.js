@@ -177,6 +177,11 @@ export function buildUI(root) {
   footer.appendChild(footerGithub);
   footer.appendChild(footerRSS);
   app.appendChild(footer);
+
+  //overlay
+  const overlay = el("div", { id: "overlay" });
+  root.appendChild(overlay);
+
   root.appendChild(app);
   inputListener(0);
 }

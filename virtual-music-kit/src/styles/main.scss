@@ -180,6 +180,12 @@ input {
       grid-column: 1 / -2;
       width: 11rem;
     }
+
+    #pad-21 {
+      .pad__edit {
+        display: none;
+      }
+    }
   }
 
   .sequence {
@@ -219,6 +225,17 @@ input {
       color: v.$color-secondary;
     }
   }
+}
+
+#overlay {
+  position: absolute;
+  display: none;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  z-index: 100;
 }
 
 @keyframes shake {

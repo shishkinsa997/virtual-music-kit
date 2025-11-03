@@ -4,10 +4,12 @@ import { findIndexByCode } from "./utility.js";
 
 async function playSequence(sequence) {
   if (state.isLocked) return;
+  const overlay = document.getElementById("overlay");
 
   state.isLocked = true;
   if (state.sequenceInput) state.sequenceInput.disabled = true;
   if (state.sequenceBtn) state.sequenceBtn.disabled = true;
+  overlay.style.display = "block";
 
   const keys = sequence.toUpperCase().split("");
 
@@ -28,6 +30,7 @@ async function playSequence(sequence) {
   state.isLocked = false;
   if (state.sequenceInput) state.sequenceInput.disabled = false;
   if (state.sequenceBtn) state.sequenceBtn.disabled = false;
+  overlay.style.display = "none";
 }
 
 function validateSequence(input) {
