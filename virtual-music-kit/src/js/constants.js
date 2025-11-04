@@ -25,7 +25,7 @@ const SOUNDS = [
   { id: "s", name: "pause", key: "/", file: "silent.mp3" },
 ];
 
-const DELAY = 200;
+const DELAY = 300;
 
 const state = {
   pads: [],

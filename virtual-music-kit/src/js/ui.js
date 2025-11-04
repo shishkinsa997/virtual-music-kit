@@ -139,11 +139,13 @@ export function buildUI(root) {
   // samples
   const samples = el("div", { className: "samples" });
   const samplesLabel = el("label", { className: "samples-label", text: "Samples:" });
-  const sample1 = el("button", { className: "sample", text: "Mario", attrs : { value: "H//H/YH/J///D" } });
+  const sample1 = el("button", { className: "sample", text: "Mario", attrs : { value: "H/H/YH/M//D" } });
   const sample2 = el("button", { className: "sample", text: "Nokia", attrs : { value: "OIGH//BHWE//BGDC/G/G" } });
+  const sample3 = el("button", { className: "sample", text: "Halloween", attrs : { value: "FIIFIIFIOIFIIFIIFIOIUYYUYYUYIYUYYUYYUYIY" } });
 
   state.sample1 = sample1;
   state.sample2 = sample2;
+  state.sample3 = sample3;
 
   sample1.addEventListener("click", () => {
     const sequence = sample1.value.trim();
@@ -161,9 +163,18 @@ export function buildUI(root) {
     }
   });
 
+  sample3.addEventListener("click", () => {
+    const sequence = sample3.value.trim();
+    console.log(sequence);
+    if (sequence) {
+      playSequence(sequence);
+    }
+  });
+
   samples.appendChild(samplesLabel);
   samples.appendChild(sample1);
   samples.appendChild(sample2);
+  samples.appendChild(sample3);
   main.appendChild(samples);
 
   app.appendChild(main);
